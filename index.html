@@ -94,8 +94,8 @@ footer{color:var(--mute);font-size:14px}
 <script>
 {
 // Fill these in from Supabase: Project Settings > API. The anon key is public by design.
-const SUPABASE_URL="";
-const SUPABASE_KEY="";
+const SUPABASE_URL="https://vmpdxkaqbtvahbsbxbqb.supabase.co";
+const SUPABASE_KEY="sb_publishable_mPSYvUUZsM8E4YMFjS5s-A_3Zo3Z_UH";
 
 const ITEMS=[
  {id:"cos-cord",cat:"Clothes",brand:"COS",name:"Corduroy mini shift dress",meta:"Brown · EU 36",url:"https://www.cos.com/en-eu/women/womenswear/dresses/minidresses/product/corduroy-mini-shift-dress-brown-1295754002"},
@@ -126,7 +126,7 @@ let token=store.get("wl.token",null);
 if(!token){token=(crypto.randomUUID?crypto.randomUUID():"10000000-1000-4000-8000-100000000000".replace(/[018]/g,c=>(+c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>+c/4).toString(16)));store.set("wl.token",token)}
 let mineIds=store.get("wl.mine",[]),anna=store.get("wl.anna",false),peek=false,cat="All",taken=new Set(),live=false;
 const on=!!(SUPABASE_URL&&SUPABASE_KEY);
-const H={apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,"Content-Type":"application/json"};
+const H={apikey:SUPABASE_KEY,"Content-Type":"application/json"};
 
 function pct(p,w){const a=parseFloat(String(p).replace(/[^\d.]/g,"")),b=parseFloat(String(w).replace(/[^\d.]/g,""));return a&&b&&b>a?Math.round((1-a/b)*100):0}
 function card(it){
