@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anna · Wishlist 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: minimal, confident, a little cheeky through colour alone
+   IDEA: a fashion lookbook / shop window: huge masthead, then the products do the talking
+   PICTURE: the photo grid itself, large 4:5 product images on white cards
+   COLOUR and TYPE: blush field, cherry type and buttons, plum for detail; Archivo 900 + Figtree
+   LAYOUT: giant wordmark band, sticky filter row, auto-fill grid of cards */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffd9e0,#2a0a20);--card:light-dark(#ffffff,#3a1330);--ink:light-dark(#3a0d2e,#ffe6ec);
+--mute:light-dark(#8a5670,#d7a9bc);--cherry:light-dark(#d4002a,#ff3d5e);--plum:#3a0d2e;--tile:light-dark(#ffeef1,#4a1a3d);--line:light-dark(#f3c3cd,#5a2a4c);--ok:light-dark(#1f7a4d,#6fd6a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header .wrap{display:grid;gap:6px}
+.kicker{font:700 15px Archivo,sans-serif;color:var(--ink);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font:900 clamp(64px,17vw,220px)/.86 Archivo,sans-serif;letter-spacing:-.04em;color:var(--cherry);margin:0}
+.sizes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sizes span{border:2px solid var(--ink);border-radius:999px;padding:4px 14px;font:600 14px Figtree,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:12px;border-bottom:2px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:700 15px Archivo,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--cherry);outline-offset:2px}
+.status{font:500 14px Figtree,sans-serif;color:var(--mute)}
+.peek{font:600 14px Figtree,sans-serif;min-height:44px;padding:0 14px;border-radius:999px;border:2px dashed var(--mute);background:transparent;color:var(--mute);cursor:pointer}
+h2{font:900 clamp(32px,5vw,48px)/1 Archivo,sans-serif;letter-spacing:-.02em;margin:0 0 18px;color:var(--ink)}
+h2 small{font:600 16px Figtree,sans-serif;color:var(--mute);letter-spacing:0;margin-left:10px}
+section{margin-bottom:48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.card{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;position:relative;transition:transform .25s ease}
+.photo{aspect-ratio:4/5;background:var(--tile);display:grid;place-items:center;overflow:hidden;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{font:900 clamp(56px,8vw,84px)/1 Archivo,sans-serif;color:var(--cherry);opacity:.9;text-align:center;padding:12px}
+.ph small{display:block;font:700 13px Figtree,sans-serif;color:var(--mute);margin-top:8px;opacity:1}
+.badge{position:absolute;top:12px;left:12px;background:var(--cherry);color:#fff;font:900 15px Archivo,sans-serif;padding:6px 12px;border-radius:999px}
+.flag{position:absolute;top:12px;right:12px;background:var(--plum);color:#ffe6ec;font:700 13px Figtree,sans-serif;padding:6px 12px;border-radius:999px}
+.flag.mine{background:var(--ok);color:#fff}
+.body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.brand{font:700 13px Archivo,sans-serif;color:var(--mute)}
+.name{font:700 18px/1.25 Figtree,sans-serif;margin:0}
+.meta{font-size:14px;color:var(--mute)}
+.price{font:900 22px Archivo,sans-serif;margin-top:8px;white-space:nowrap;color:var(--ink)}
+.price s{font:500 15px Figtree,sans-serif;color:var(--mute);margin-left:8px}
+.price .na{font:500 14px Figtree,sans-serif;color:var(--mute)}
+.deal{font:600 13px Figtree,sans-serif;color:var(--cherry)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:12px}
+.link,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;font:700 15px Archivo,sans-serif;text-decoration:none;cursor:pointer;flex:1 1 auto}
+.link{border:2px solid var(--ink);background:transparent;color:var(--ink)}
+.btn{border:0;background:var(--cherry);color:#fff}
+.btn.undo{background:transparent;border:2px solid var(--ok);color:var(--ok)}
+.btn[disabled]{background:var(--line);color:var(--mute);cursor:default}
+.card.taken .photo{filter:grayscale(.85);opacity:.7}
+.edit{font:600 13px Figtree,sans-serif;background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;min-height:36px;align-self:flex-start;padding:0}
+.panel{display:grid;gap:8px;margin-top:8px;padding:12px;border-radius:12px;background:var(--tile)}
+.panel label{font:600 13px Figtree,sans-serif;display:grid;gap:4px}
+.panel input[type=text]{font:16px Figtree,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.panel .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.panel .save{background:var(--ink);color:var(--bg)}
+.hint{font-size:13px;color:var(--mute)}
+.foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:600px){.bar .wrap{flex-direction:column;align-items:stretch}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.body{padding:12px}.name{font-size:16px}.price{font-size:19px}.acts{flex-direction:column}}
+@media(prefers-reduced-motion:no-preference){.card:hover{transform:translateY(-4px)}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="kicker"><span>Anna</span><span>Christmas 2026</span></div>
+    <h1>Wishlist</h1>
+    <div class="sizes" aria-label="Sizes"><span>Tops &amp; dresses S/M · EU 36</span><span>Pyjamas &amp; underwear M</span></div>
+  </div>
+</header>
+<div class="bar band" style="padding-block:12px">
+  <div class="wrap">
+    <div class="chips" id="chips" role="group" aria-label="Filter"></div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="status" id="status" aria-live="polite"></span><button class="peek" id="peek" type="button" hidden></button></div>
+  </div>
+</div>
+<main class="band"><div class="wrap" id="list"></div></main>
+<footer class="band"><div class="wrap foot"><span>Tap "I'll get this" so nobody doubles up. Prices are what the stores showed in late November 2026.</span><button class="peek" id="anna" type="button"></button></div></footer>
+
+<script>
+{
+// Fill these in from Supabase: Project Settings > API. The anon key is public by design.
+const SUPABASE_URL="";
+const SUPABASE_KEY="";
+
+const ITEMS=[
+ {id:"cos-cord",cat:"Clothes",brand:"COS",name:"Corduroy mini shift dress",meta:"Brown · EU 36",url:"https://www.cos.com/en-eu/women/womenswear/dresses/minidresses/product/corduroy-mini-shift-dress-brown-1295754002"},
+ {id:"md-asym",cat:"Clothes",brand:"Massimo Dutti",name:"Asymmetric long-sleeve flowing top",meta:"S",url:"https://www.massimodutti.com/gr/en/asymmetric-long-sleeve-flowing-top-l06873575?pelement=65269520"},
+ {id:"md-organza",cat:"Clothes",brand:"Massimo Dutti",name:"Flowing organza blouse with scarf detail",meta:"Limited edition · S",url:"https://www.massimodutti.com/gr/en/flowing-organza-blouse-with-scarf-detail--limited-edition-l05100555?pelement=64957406"},
+ {id:"md-fluid",cat:"Clothes",brand:"Massimo Dutti",name:"Oversized fluid shirt",meta:"S",url:"https://www.massimodutti.com/gr/en/oversized-fluid-shirt-l05187587?pelement=62812110"},
+ {id:"os-white",cat:"Clothes",brand:"& Other Stories",name:"Fitted-waist cotton shirt",meta:"White · EU 36",url:"https://www.stories.com/en-eu/product/fitted-waist-cotton-shirt-white-1283476001/?size=36"},
+ {id:"os-beige",cat:"Clothes",brand:"& Other Stories",name:"Pleated-waist linen shirt",meta:"Light beige · EU 36",url:"https://www.stories.com/en-eu/product/pleated-waist-linen-shirt-light-beige-1345213002/?size=36"},
+ {id:"os-brown",cat:"Clothes",brand:"& Other Stories",name:"Pleated-waist linen shirt",meta:"Dark brown · EU 36",url:"https://www.stories.com/en-eu/product/pleated-waist-linen-shirt-dark-brown-1345213003/?size=36"},
+ {id:"zara-drape",cat:"Clothes",brand:"Zara",name:"Asymmetric draped top",meta:"S",url:"https://www.zara.com/gr/en/asymmetric-draped-top-p05039857.html?v1=568745677&v2=2420336"},
+ {id:"zara-frog",cat:"Clothes",brand:"Zara",name:"ZW Collection romantic blouse with frog fastening",meta:"S",url:"https://www.zara.com/gr/en/zw-collection-romantic-blouse-with-frog-fastening-p06895262.html?v1=545437064&v2=2420336"},
+ {id:"hm-muslin",cat:"Sleep",brand:"H&M",name:"Cotton muslin pyjamas",meta:"Light pink polka dot · M",price:"$39.99",was:"$49.99",url:"https://www2.hm.com/en_us/productpage.1262175032.html"},
+ {id:"hm-plaid",cat:"Sleep",brand:"H&M",name:"Cotton pyjamas",meta:"Dark blue plaid · M",price:"$35.99",was:"$44.99",url:"https://www2.hm.com/en_us/productpage.1358627001.html"},
+ {id:"mango-pj",cat:"Sleep",brand:"Mango",name:"Silk-blend striped pyjama bottoms",meta:"M",price:"€89.99",url:"https://shop.mango.com/gr/en/p/women/pyjamas/trousers/silk-blend-striped-pyjama-bottoms/37002923/85/00"},
+ {id:"hm-hipster",cat:"Sleep",brand:"H&M",name:"5-pack hipster briefs",meta:"Navy / light dusty blue · M",price:"$19.99",was:"$24.99",url:"https://www2.hm.com/en_us/productpage.1011444040.html"},
+ {id:"hm-brazilian",cat:"Sleep",brand:"H&M",name:"5-pack Brazilian briefs",meta:"Cream / light blue / dusty blue · M",price:"$15.99",was:"$22.99",url:"https://www2.hm.com/en_us/productpage.0990702051.html"},
+ {id:"ilia",cat:"Beauty",brand:"ILIA",name:"Super Serum Skin Tint SPF 40",meta:"Shade ST8 Shela",price:"$38.40",was:"$48",deal:"20% off sitewide until Nov 30, 25% for ILIA VIPs",url:"https://iliabeauty.com/products/shela-st8"},
+ {id:"naturium",cat:"Beauty",brand:"Naturium",name:"The Smoother Glycolic Acid 10% Body Lotion",meta:"8 fl oz",price:"$14.40",was:"$18",deal:"20% off sitewide on naturium.com",url:"https://naturium.com/products/the-smoother-glycolic-acid-body-lotion"},
+ {id:"vanicream",cat:"Beauty",brand:"Vanicream",name:"Daily Facial Moisturizer",meta:"3 fl oz",price:"$10.81",was:"$14.95",deal:"With Amazon Subscribe & Save",url:"https://www.amazon.com/Vanicream-Moisturizer-Hyaluronic-pH-Balanced-Dermatologist/dp/B08BW46XXK"},
+ {id:"eadem",cat:"Beauty",brand:"EADEM",name:"Le Chouchou lip balm",meta:"Guava Fresca",price:"$24",url:"https://www.sephora.com/product/eadem-le-chouchou-exfoliating-softening-peptide-lip-balm-P511921?skuId=2865103"},
+ {id:"pusy",cat:"Beauty",brand:"PUSY",name:"Brow fix gel, clear",meta:"5 ml · Wildberries",price:"~₽750",url:"https://www.wildberries.ru/catalog/51524888/detail.aspx"}
+];
+const CATS=[["All","All"],["Clothes","Clothes"],["Sleep","Sleep & underwear"],["Beauty","Beauty"]];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let token=store.get("wl.token",null);
+if(!token){token=(crypto.randomUUID?crypto.randomUUID():"10000000-1000-4000-8000-100000000000".replace(/[018]/g,c=>(+c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>+c/4).toString(16)));store.set("wl.token",token)}
+let mineIds=store.get("wl.mine",[]),anna=store.get("wl.anna",false),peek=false,cat="All",taken=new Set(),live=false;
+const on=!!(SUPABASE_URL&&SUPABASE_KEY);
+const H={apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,"Content-Type":"application/json"};
+
+function pct(p,w){const a=parseFloat(String(p).replace(/[^\d.]/g,"")),b=parseFloat(String(w).replace(/[^\d.]/g,""));return a&&b&&b>a?Math.round((1-a/b)*100):0}
+function card(it){
+  const c=taken.has(it.id),mine=c&&mineIds.includes(it.id),hide=anna&&!peek,show=c&&!hide;
+  const off=it.was?pct(it.price,it.was):0;
+  let act="";
+  if(!on) act="";
+  else if(hide) act="";
+  else if(!live) act=`<button class="btn" disabled>Loading…</button>`;
+  else if(mine) act=`<button class="btn undo" data-undo="${esc(it.id)}">Yours · undo</button>`;
+  else if(c) act=`<button class="btn" disabled>Taken</button>`;
+  else act=`<button class="btn" data-claim="${esc(it.id)}">I'll get this</button>`;
+  const ini=it.brand.replace(/^& /,"").split(/\s+/).map(w=>w[0]).join("").slice(0,2);
+  return `<article class="card${show?" taken":""}">
+    <div class="photo">${it.img?`<img src="${esc(it.img)}" alt="${esc(it.brand+" "+it.name)}" loading="lazy">`:`<div class="ph">${esc(ini)}<small>Photo coming</small></div>`}
+      ${off?`<span class="badge">−${off}%</span>`:""}${show?`<span class="flag${mine?" mine":""}">${mine?"You're getting this":"Taken"}</span>`:""}</div>
+    <div class="body">
+      <div class="brand">${esc(it.brand)}</div>
+      <h3 class="name">${esc(it.name)}</h3>
+      <div class="meta">${esc(it.meta)}</div>
+      <div class="price">${it.price?esc(it.price)+(it.was?`<s>${esc(it.was)}</s>`:""):`<span class="na">Price on store page</span>`}</div>
+      ${it.deal?`<div class="deal">${esc(it.deal)}</div>`:""}
+      <div class="acts"><a class="link" href="${esc(it.url)}" target="_blank" rel="noopener">Shop</a>${act}</div>
+    </div></article>`;
+}
+function render(){
+  $("chips").innerHTML=CATS.map(([k,l])=>`<button class="chip" type="button" data-cat="${k}" aria-pressed="${k===cat}">${l}</button>`).join("");
+  const cats=cat==="All"?CATS.slice(1):CATS.filter(c=>c[0]===cat);
+  $("list").innerHTML=cats.map(([k,l])=>{const its=ITEMS.filter(i=>i.cat===k);return `<section><h2>${l}<small>${its.length}</small></h2><div class="grid">${its.map(card).join("")}</div></section>`}).join("");
+  const p=$("peek");p.hidden=!(anna&&on);p.textContent=peek?"Hide reserved":"Peek at reserved";
+  $("anna").textContent=anna?"Anna mode on · show reservations to me":"I'm Anna · hide reservations from me";
+  if(!on)$("status").textContent=`${ITEMS.length} wishes`;
+  else if(live){const n=ITEMS.filter(i=>taken.has(i.id)).length;$("status").textContent=anna&&!peek?`${ITEMS.length} wishes`:`${n} of ${ITEMS.length} reserved`}
+}
+async function load(){
+  if(!on)return;
+  try{const r=await fetch(SUPABASE_URL+"/rest/v1/reserved?select=item_id",{headers:H});if(!r.ok)throw 0;
+    const rows=await r.json();taken=new Set(rows.map(x=>String(x.item_id)));live=true;
+    const keep=mineIds.filter(id=>taken.has(id));if(keep.length!==mineIds.length){mineIds=keep;store.set("wl.mine",mineIds)}
+    render()}
+  catch(e){if(!live)$("status").textContent="Reservations can't be reached right now."}
+}
+async function rpc(fn,id){const r=await fetch(SUPABASE_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:H,body:JSON.stringify({p_item:id,p_token:token})});if(!r.ok)throw 0;return r.json()}
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.cat){cat=t.dataset.cat;render();return}
+  if(t.id==="peek"){peek=!peek;render();return}
+  if(t.id==="anna"){anna=!anna;peek=false;store.set("wl.anna",anna);render();return}
+  const id=t.dataset.claim||t.dataset.undo;if(!id||!on)return;
+  t.disabled=true;
+  try{
+    if(t.dataset.claim){const ok=await rpc("reserve",id);
+      if(ok){mineIds=[...new Set([...mineIds,id])];store.set("wl.mine",mineIds)}else $("status").textContent="Someone just reserved that one.";}
+    else{const ok=await rpc("unreserve",id);mineIds=mineIds.filter(x=>x!==id);store.set("wl.mine",mineIds);if(!ok)$("status").textContent="That reservation was made on another device.";}
+    await load();
+  }catch(err){$("status").textContent="Couldn't save that. Try again.";t.disabled=false}
+});
+render();load();setInterval(()=>{if(!document.hidden)load()},20000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+}
+</script>
+</body>
+</html>
